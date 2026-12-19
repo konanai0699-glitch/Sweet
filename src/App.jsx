@@ -990,6 +990,7 @@ function useScrollReveal() {
 // ── Lightbox ──────────────────────────────────────────────────────
 function Lightbox({ images, startIndex = 0, onClose }) {
   const [idx, setIdx] = useState(startIndex);
+  const [zoomed, setZoomed] = useState(false);
 
   useEffect(() => {
     const handler = (e) => {
@@ -1032,10 +1033,11 @@ function Lightbox({ images, startIndex = 0, onClose }) {
       )}
       <img
         key={idx}
-        src={`${images[idx]}.jpg`}
+        src={`${images[idx]}${images[idx].includes("00-") ? ".jpeg" : ".jpg"}`}
         alt="صورة مكبّرة"
-        className="lightbox-img"
+        className={`lightbox-img ${zoomed ? "zoomed" : ""}`}
         onClick={(e) => e.stopPropagation()}
+        onDoubleClick={(e) => { e.stopPropagation(); setZoomed((value) => !value); }}
       />
       {images.length > 1 && (
         <div className="lightbox-dots">
