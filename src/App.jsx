@@ -664,7 +664,7 @@ const PRODUCTS = {
   ],
   custom: [
     { id: "c-new-4", main: "/images/daily/00-whatsapp-special", thumb: "/images/daily/00-whatsapp-special", ext: ".jpeg", name: "كيكة ورد أبيض", desc: "كيكة بيضاء مزينة بالورد، مناسبة لأعياد الميلاد والمناسبات السعيدة", sizes: ["كبير", "وسط", "صغير"], notes: ["التزيين حسب الطلب", "يرجى الحجز مسبقاً"] },
-    { id: "c-new-5", main: "/images/occasion/00-birthday-2", thumb: "/images/occasion/00-birthday-2", ext: ".jpeg", name: "كيكة زفاف باللآلئ", desc: "كيكة بيضاء أنيقة مزينة بحبات اللؤلؤ وتفاصيل ذهبية لحفل الزفاف أو الخطوبة", sizes: ["كبير", "وسط"], notes: ["التصميم حسب الطلب", "يرجى الحجز مسبقاً"] },
+    { id: "c-new-5", main: "/images/occasion/00-wedding-cake", thumb: "/images/occasion/00-wedding-cake", ext: ".jpeg", name: "كيكة زفاف باللآلئ", desc: "كيكة زفاف بيضاء مزينة بحبات اللؤلؤ وخواتم ذهبية، بتصميم أنيق للمناسبة", sizes: ["كبير", "وسط"], notes: ["التصميم حسب الطلب", "يرجى الحجز مسبقاً"] },
     { id: "c-new-1", main: "/images/occasion/00-birthday-pink", thumb: "/images/occasion/00-birthday-pink", ext: ".jpeg", name: "كيكة عيد ميلاد وردية", desc: "كيكة بكريمة وردية وزينة لؤلؤية وعبارة تهنئة، تختارين تفاصيلها وألوانها", sizes: ["كبير", "وسط", "صغير"], notes: ["الاسم والعبارة حسب الطلب", "يرجى الحجز مسبقاً"] },
     {
       id: "c16",
