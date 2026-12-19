@@ -2,19 +2,19 @@ import { useState, useEffect, useRef } from "react";
 
 // ── Palette ───────────────────────────────────────────────────────
 const C = {
-  cream: "#FFF8FA",
-  blush: "#FDE8EF",
-  pink: "#F4B8CB",
-  rosePink: "#E8809A",
-  deepRose: "#C45C78",
-  gold: "#C9A84C",
-  lightGold: "#E8D08A",
-  warmGold: "#B8960A",
-  darkText: "#3A2030",
-  muted: "#9B7080",
+  cream: "#F8F6EE",
+  blush: "#E9EFE3",
+  pink: "#C9D7B8",
+  rosePink: "#82986D",
+  deepRose: "#455A3B",
+  gold: "#B58D58",
+  lightGold: "#D9C39C",
+  warmGold: "#957343",
+  darkText: "#30362A",
+  muted: "#747868",
   white: "#FFFFFF",
-  shadow: "rgba(196,92,120,0.15)",
-  shadowGold: "rgba(201,168,76,0.2)",
+  shadow: "rgba(69,90,59,0.14)",
+  shadowGold: "rgba(181,141,88,0.2)",
 };
 
 // ── Styles ────────────────────────────────────────────────────────
@@ -360,7 +360,7 @@ const CATEGORIES = [
 // ── SmartImage — completely hides if broken ───────────────────────
 function SmartImage({ src, alt, style, onClick, className }) {
   const [failed, setFailed] = useState(false);
-  const url = `${src}.jpg`;
+  const url = `${src}${src.endsWith("00-braones") || src.endsWith("00-braones-2") || src.endsWith("00-whatsapp-special") || src.endsWith("00-birthday") || src.endsWith("00-birthday-2") ? ".jpeg" : ".jpg"}`;
 
   if (failed) return null;
 
@@ -386,7 +386,7 @@ function ImageWithFallback({
   fallbackStyle,
 }) {
   const [failed, setFailed] = useState(false);
-  const url = `${src}.jpg`;
+  const url = `${src}${src.endsWith("00-braones") || src.endsWith("00-braones-2") || src.endsWith("00-whatsapp-special") || src.endsWith("00-birthday") || src.endsWith("00-birthday-2") ? ".jpeg" : ".jpg"}`;
 
   if (failed) {
     return (
@@ -431,6 +431,10 @@ const IG = "https://www.instagram.com/neven_dabbah_sweet";
 
 const PRODUCTS = {
   daily: [
+    { id: "d-new-4", main: "/images/daily/00-mixed-berries-tart", thumb: "/images/daily/00-mixed-berries-tart", ext: ".jpeg", name: "تارت التوت المشكل", desc: "تارت مغطى بطبقة وفيرة من التوت الأحمر والتوت الأسود الطازج", sizes: ["كبير", "وسط"], notes: ["الفواكه حسب الموسم والتوفر", "يُحضّر طازجاً"] },
+    { id: "d-new-1", main: "/images/daily/00-braones", thumb: "/images/daily/00-braones", ext: ".jpeg", name: "براونيز", desc: "براونيز غني بالشوكولاتة، محضّر بعناية ليكون إضافة حلوة لكل يوم", sizes: ["كبير", "وسط", "صغير"], notes: ["يُحضّر طازجاً", "للطلب عبر واتساب"] },
+    { id: "d-new-2", main: "/images/daily/00-braones-2", thumb: "/images/daily/00-braones-2", ext: ".jpeg", name: "براونيز مميز", desc: "قطع براونيز شهية بطعم الشوكولاتة الغني", sizes: ["كبير", "وسط", "صغير"], notes: ["يُحضّر طازجاً", "للطلب عبر واتساب"] },
+    { id: "d-new-3", main: "/images/daily/00-whatsapp-special", thumb: "/images/daily/00-whatsapp-special", ext: ".jpeg", name: "حلوى اليوم", desc: "اختيار مميز من حلويات نيفين، مصنوع بحب", sizes: ["كبير", "وسط", "صغير"], notes: ["للطلب والاستفسار عبر واتساب"] },
     {
       id: "d1",
       ...img("daily", 1),
@@ -513,6 +517,10 @@ const PRODUCTS = {
     },
   ],
   occasion: [
+    { id: "o-new-3", main: "/images/occasion/00-birthday-pink", thumb: "/images/occasion/00-birthday-pink", ext: ".jpeg", name: "كيكة عيد ميلاد وردية", desc: "كيكة عيد ميلاد بتزيين كريمي وردي، لآلئ وزينة ذهبية وعبارة تهنئة", sizes: ["كبير", "وسط", "صغير"], notes: ["التصميم والعبارة حسب الطلب", "يُرجى الحجز مسبقاً"] },
+    { id: "o-new-4", main: "/images/occasion/00-wedding-cake", thumb: "/images/occasion/00-wedding-cake", ext: ".jpeg", name: "كيكة زفاف باللآلئ", desc: "كيكة بيضاء مزينة بحبات اللؤلؤ ولمسات ذهبية، مناسبة للزفاف والخطوبة", sizes: ["كبير", "وسط"], notes: ["تصميم حسب الطلب", "يُرجى الحجز مسبقاً"] },
+    { id: "o-new-1", main: "/images/occasion/00-birthday", thumb: "/images/occasion/00-birthday", ext: ".jpeg", name: "كيكة عيد ميلاد", desc: "كيكة احتفالية مميزة لتكتمل بها أجمل المناسبات", sizes: ["كبير", "وسط", "صغير"], notes: ["يُرجى الطلب مسبقاً", "التصميم حسب الطلب"] },
+    { id: "o-new-2", main: "/images/occasion/00-birthday-2", thumb: "/images/occasion/00-birthday-2", ext: ".jpeg", name: "كيكة مناسبات", desc: "كيكة أنيقة للمناسبات واللحظات الحلوة", sizes: ["كبير", "وسط", "صغير"], notes: ["يُرجى الطلب مسبقاً", "التصميم حسب الطلب"] },
     {
       id: "o12",
       ...img("occasion", 12),
@@ -790,24 +798,11 @@ const PRODUCTS = {
 };
 
 // Splash showcase images — pick randomly from all products
-const SPLASH_IMAGES = [
-  "/images/custom/12.jpg",
-  "/images/occasion/9.jpg",
-  "/images/daily/4.jpg",
-  "/images/mamoul/3.jpg",
-  "/images/custom/1.jpg",
-  "/images/occasion/10.jpg",
-  "/images/daily/1.jpg",
-  "/images/custom/6.jpg",
-  "/images/occasion/7.jpg",
-  "/images/mamoul/4.jpg",
-  "/images/daily/9.jpg",
-  "/images/custom/2.jpg",
-];
+const SPLASH_IMAGES = Object.values(PRODUCTS).flat().map((p) => `${p.main}${p.ext || ".jpg"}`);
 
 const ALL_PRODUCT_IMAGES = Object.values(PRODUCTS)
   .flat()
-  .map((p) => `${p.main}.jpg`);
+  .map((p) => `${p.main}${p.ext || ".jpg"}`);
 
 // ── Splash Screen ─────────────────────────────────────────────────
 function SplashScreen({ onDone }) {
@@ -822,7 +817,7 @@ function SplashScreen({ onDone }) {
     // Cycle active card
     const interval = setInterval(() => {
       setActiveCard((i) => (i + 1) % showcase.length);
-    }, 600);
+    }, 850);
 
     // Exit after duration
     const exitTimer = setTimeout(() => {
@@ -855,15 +850,8 @@ function SplashScreen({ onDone }) {
       <div className="splash-grid" />
 
       {/* Background image collage */}
-      <div className="splash-img-grid">
-        {SPLASH_IMAGES.map((src, i) => (
-          <img
-            key={i}
-            src={src}
-            alt=""
-            style={{ animationDelay: `${i * 0.15}s` }}
-          />
-        ))}
+      <div className="splash-img-grid" aria-hidden="true">
+        {showcase.slice(0, 3).map((src, i) => <img key={i} src={src} alt="" />)}
       </div>
       <div className="splash-img-grid-overlay" />
 
@@ -912,7 +900,7 @@ function SplashScreen({ onDone }) {
           style={{
             fontSize: 13,
             fontWeight: 700,
-            color: "rgba(255,255,255,0.85)",
+            color: "#6f4b37",
             marginBottom: 8,
             letterSpacing: 0.5,
             animation: "splashTitle 0.8s cubic-bezier(.22,1,.36,1) 1.1s both",
@@ -925,7 +913,7 @@ function SplashScreen({ onDone }) {
         <div
           style={{
             fontSize: 13,
-            color: "rgba(201,168,76,0.7)",
+            color: "#9a7756",
             fontWeight: 500,
             animation: "splashTitle 0.8s cubic-bezier(.22,1,.36,1) 1.3s both",
             opacity: 0,

@@ -1,111 +1,33 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+:root{font-family:'Tajawal',sans-serif;color:#30362a;background:#f8f6ee;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;font-weight:400}*{box-sizing:border-box}html{min-width:320px;scroll-behavior:smooth}body{margin:0;min-width:320px;min-height:100vh;background:#f8f6ee}#root{width:100%;max-width:none;min-height:100svh;margin:0;text-align:initial;display:block}button,a{-webkit-tap-highlight-color:transparent}img{max-width:100%}::selection{background:#c9d7b8;color:#30362a}
+/* A calm, editorial bakery storefront that adapts from phone to desktop. */
+#root>div{max-width:1180px!important;min-height:100vh;margin:0 auto!important;background:#f8f6ee!important;box-shadow:0 0 70px #3441290c}
+#root nav{background:#f8f6eeee!important;border-bottom:1px solid #dce2d3!important;backdrop-filter:blur(16px)!important}
+#root nav>div{max-width:1120px!important;height:76px!important}
+#root main{padding:0 26px 110px!important}
+#root main>div>section:first-child{min-height:680px!important;height:min(78vh,800px)!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:50px!important;padding:70px 7%!important;margin:22px 0 56px!important;border-radius:36px!important;background:linear-gradient(112deg,#e8eddf 0%,#f5f4ea 51%,#e4e8d9 100%)!important}
+#root main>div>section:first-child>div[style*="max-width"]{max-width:500px!important;margin:0!important;padding:0!important;flex:1}
+#root main>div>section:first-child h1{font-size:clamp(38px,5vw,64px)!important;text-align:right!important;line-height:1.25!important;color:#35412f!important;letter-spacing:-1px!important}
+#root main>div>section:first-child p{text-align:right!important;font-size:18px!important;max-width:440px}
+#root main>div>section:first-child>div[style*="orb"]{opacity:.4}
+.card-hover{border-radius:23px!important;overflow:hidden;background:white;box-shadow:0 12px 35px #4b32120c!important}
+button{font-family:inherit}
+@media(max-width:700px){#root>div{max-width:100%!important}#root nav>div{height:64px!important}#root main{padding:0 16px calc(96px + env(safe-area-inset-bottom))!important}#root main>div>section:first-child{min-height:0!important;height:auto!important;min-height:590px!important;flex-direction:column!important;justify-content:center!important;gap:15px!important;padding:36px 22px!important;margin:12px 0 30px!important;border-radius:26px!important}#root main>div>section:first-child>div[style*="max-width"]{width:100%;text-align:center}#root main>div>section:first-child h1{text-align:center!important;font-size:clamp(34px,10vw,48px)!important}#root main>div>section:first-child p{text-align:center!important;font-size:15px!important}#root main>div>section:first-child>div[style*="width: 110px"]{width:82px!important;height:82px!important;margin-bottom:12px!important}#root main>div>section:first-child>div[style*="display: flex"][style*="gap: 12px"]{gap:9px!important}#root main>div>section:first-child>div[style*="display: flex"][style*="margin-top: 32px"]{margin-top:18px!important}.card-hover{border-radius:20px!important}}
+.splash-overlay{background:#f3f4e9!important;color:#303a2d!important}
+.splash-bg{background:radial-gradient(ellipse at 50% 10%,#fcfcf4 0%,#e8eddf 65%,#d8e0cf 100%)!important}
+.splash-grid{opacity:.13!important;background-image:radial-gradient(#82986d 1px,transparent 1px)!important;background-size:24px 24px!important}
+.splash-img-grid{inset:auto 0 0!important;height:34vh!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;gap:18px!important;opacity:.26!important;filter:saturate(.9)!important;mask-image:linear-gradient(to bottom,transparent,#000 45%)!important}
+.splash-img-grid img{width:22vw!important;max-width:220px!important;height:100%!important;object-fit:cover!important;border-radius:28px 28px 0 0!important}
+.splash-img-grid-overlay{background:linear-gradient(180deg,#f3f4e9 0%,#f3f4e985 42%,#dce4d1aa 100%)!important}
+.splash-content{padding:28px!important;overflow:visible!important;max-height:none!important}
+.splash-logo-ring{width:104px!important;height:104px!important;border:3px solid #82986d!important;box-shadow:0 8px 28px #455a3b33!important;background:#fbfcf4!important;margin-bottom:20px!important}
+.splash-ripple,.splash-ripple2{display:none!important}
+.splash-brand{color:#35412f!important;font-family:'Tajawal',sans-serif!important;font-size:27px!important;letter-spacing:0!important}
+.splash-tagline{color:#8a714d!important;letter-spacing:3px!important;margin-bottom:18px!important}
+.splash-showcase{margin-top:28px!important;max-width:380px!important}
+.splash-cards-track{gap:12px!important}
+.splash-mini-card{width:68px!important;height:68px!important;border:2px solid #fff!important;box-shadow:0 6px 18px #5d3c2826!important}
+.splash-mini-card.active{border-color:#82986d!important;box-shadow:0 8px 22px #455a3b33!important}
+.splash-skip{color:#455a3b!important;background:#fbfcf4!important;border:1px solid #c9d7b8!important;border-radius:999px!important;padding:9px 18px!important;bottom:22px!important}
+@media(max-width:700px){.splash-content{padding:16px!important}.splash-logo-ring{width:88px!important;height:88px!important;margin-bottom:14px!important}.splash-showcase{margin-top:22px!important}.splash-mini-card{width:58px!important;height:58px!important}.splash-img-grid{height:26vh!important;gap:9px!important}.splash-img-grid img{width:26vw!important;border-radius:18px 18px 0 0!important}.splash-skip{bottom:max(14px,env(safe-area-inset-bottom))!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
