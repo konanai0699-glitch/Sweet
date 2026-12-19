@@ -360,7 +360,7 @@ const CATEGORIES = [
 // ── SmartImage — completely hides if broken ───────────────────────
 function SmartImage({ src, alt, style, onClick, className }) {
   const [failed, setFailed] = useState(false);
-  const url = `${src}${src.endsWith("00-braones") || src.endsWith("00-braones-2") || src.endsWith("00-whatsapp-special") || src.endsWith("00-birthday") || src.endsWith("00-birthday-2") ? ".jpeg" : ".jpg"}`;
+  const url = `${src}${src.includes("00-") ? ".jpeg" : ".jpg"}`;
 
   if (failed) return null;
 
@@ -386,7 +386,7 @@ function ImageWithFallback({
   fallbackStyle,
 }) {
   const [failed, setFailed] = useState(false);
-  const url = `${src}${src.endsWith("00-braones") || src.endsWith("00-braones-2") || src.endsWith("00-whatsapp-special") || src.endsWith("00-birthday") || src.endsWith("00-birthday-2") ? ".jpeg" : ".jpg"}`;
+  const url = `${src}${src.includes("00-") ? ".jpeg" : ".jpg"}`;
 
   if (failed) {
     return (
@@ -431,10 +431,8 @@ const IG = "https://www.instagram.com/neven_dabbah_sweet";
 
 const PRODUCTS = {
   daily: [
-    { id: "d-new-4", main: "/images/daily/00-mixed-berries-tart", thumb: "/images/daily/00-mixed-berries-tart", ext: ".jpeg", name: "تارت التوت المشكل", desc: "تارت مغطى بطبقة وفيرة من التوت الأحمر والتوت الأسود الطازج", sizes: ["كبير", "وسط"], notes: ["الفواكه حسب الموسم والتوفر", "يُحضّر طازجاً"] },
+    { id: "d-new-4", main: "/images/daily/00-mixed-berries-tart", thumb: "/images/daily/00-mixed-berries-tart", ext: ".jpeg", name: "تارت توت العليق والتوت الأسود", desc: "تارت بكريمة ناعمة ومغطى بتوت العليق الطازج والتوت الأسود", sizes: ["كبير", "وسط"], notes: ["الفواكه حسب الموسم والتوفر", "يُحضّر طازجاً"] },
     { id: "d-new-1", main: "/images/daily/00-braones", thumb: "/images/daily/00-braones", ext: ".jpeg", name: "براونيز", desc: "براونيز غني بالشوكولاتة، محضّر بعناية ليكون إضافة حلوة لكل يوم", sizes: ["كبير", "وسط", "صغير"], notes: ["يُحضّر طازجاً", "للطلب عبر واتساب"] },
-    { id: "d-new-2", main: "/images/daily/00-braones-2", thumb: "/images/daily/00-braones-2", ext: ".jpeg", name: "براونيز مميز", desc: "قطع براونيز شهية بطعم الشوكولاتة الغني", sizes: ["كبير", "وسط", "صغير"], notes: ["يُحضّر طازجاً", "للطلب عبر واتساب"] },
-    { id: "d-new-3", main: "/images/daily/00-whatsapp-special", thumb: "/images/daily/00-whatsapp-special", ext: ".jpeg", name: "حلوى اليوم", desc: "اختيار مميز من حلويات نيفين، مصنوع بحب", sizes: ["كبير", "وسط", "صغير"], notes: ["للطلب والاستفسار عبر واتساب"] },
     {
       id: "d1",
       ...img("daily", 1),
@@ -517,10 +515,6 @@ const PRODUCTS = {
     },
   ],
   occasion: [
-    { id: "o-new-3", main: "/images/occasion/00-birthday-pink", thumb: "/images/occasion/00-birthday-pink", ext: ".jpeg", name: "كيكة عيد ميلاد وردية", desc: "كيكة عيد ميلاد بتزيين كريمي وردي، لآلئ وزينة ذهبية وعبارة تهنئة", sizes: ["كبير", "وسط", "صغير"], notes: ["التصميم والعبارة حسب الطلب", "يُرجى الحجز مسبقاً"] },
-    { id: "o-new-4", main: "/images/occasion/00-wedding-cake", thumb: "/images/occasion/00-wedding-cake", ext: ".jpeg", name: "كيكة زفاف باللآلئ", desc: "كيكة بيضاء مزينة بحبات اللؤلؤ ولمسات ذهبية، مناسبة للزفاف والخطوبة", sizes: ["كبير", "وسط"], notes: ["تصميم حسب الطلب", "يُرجى الحجز مسبقاً"] },
-    { id: "o-new-1", main: "/images/occasion/00-birthday", thumb: "/images/occasion/00-birthday", ext: ".jpeg", name: "كيكة عيد ميلاد", desc: "كيكة احتفالية مميزة لتكتمل بها أجمل المناسبات", sizes: ["كبير", "وسط", "صغير"], notes: ["يُرجى الطلب مسبقاً", "التصميم حسب الطلب"] },
-    { id: "o-new-2", main: "/images/occasion/00-birthday-2", thumb: "/images/occasion/00-birthday-2", ext: ".jpeg", name: "كيكة مناسبات", desc: "كيكة أنيقة للمناسبات واللحظات الحلوة", sizes: ["كبير", "وسط", "صغير"], notes: ["يُرجى الطلب مسبقاً", "التصميم حسب الطلب"] },
     {
       id: "o12",
       ...img("occasion", 12),
@@ -604,8 +598,8 @@ const PRODUCTS = {
     {
       id: "o7",
       ...img("occasion", 7),
-      name: "براونيز",
-      desc: "كعكة شوكولاتة كثيفة ورطبة بطعم غني يذوب في الفم",
+      name: "براونيز مناسبات",
+      desc: "براونيز شوكولاتة غني، مناسب للتقديم في التجمعات والضيافة",
       sizes: ["كبير", "وسط", "صغير"],
       notes: ["يُطلب قبل أسبوع"],
     },
@@ -669,43 +663,46 @@ const PRODUCTS = {
     },
   ],
   custom: [
+    { id: "c-new-4", main: "/images/daily/00-whatsapp-special", thumb: "/images/daily/00-whatsapp-special", ext: ".jpeg", name: "كيكة ورد أبيض", desc: "كيكة بيضاء مزينة بالورد، مناسبة لأعياد الميلاد والمناسبات السعيدة", sizes: ["كبير", "وسط", "صغير"], notes: ["التزيين حسب الطلب", "يرجى الحجز مسبقاً"] },
+    { id: "c-new-5", main: "/images/occasion/00-birthday-2", thumb: "/images/occasion/00-birthday-2", ext: ".jpeg", name: "كيكة زفاف باللآلئ", desc: "كيكة بيضاء أنيقة مزينة بحبات اللؤلؤ وتفاصيل ذهبية لحفل الزفاف أو الخطوبة", sizes: ["كبير", "وسط"], notes: ["التصميم حسب الطلب", "يرجى الحجز مسبقاً"] },
+    { id: "c-new-1", main: "/images/occasion/00-birthday-pink", thumb: "/images/occasion/00-birthday-pink", ext: ".jpeg", name: "كيكة عيد ميلاد وردية", desc: "كيكة بكريمة وردية وزينة لؤلؤية وعبارة تهنئة، تختارين تفاصيلها وألوانها", sizes: ["كبير", "وسط", "صغير"], notes: ["الاسم والعبارة حسب الطلب", "يرجى الحجز مسبقاً"] },
     {
       id: "c16",
       ...img("custom", 16),
-      name: "كعك خاص",
-      desc: "كيك مخصص بالكامل ليناسب مناسبتك بلمسة فريدة وأنيقة",
+      name: "كيكة وردية مزينة",
+      desc: "كيكة بطبقات كريمية وزينة وردية أنيقة، مناسبة لعيد الميلاد ويمكن تخصيص تفاصيلها",
       sizes: ["كبير", "وسط", "صغير"],
       notes: ["يُطلب قبل أسبوع", "تواصل مباشرة عبر واتساب"],
     },
     {
       id: "c12",
       ...img("custom", 12),
-      name: "كعك خاص",
-      desc: "تصميم فاخر حسب ذوقك مع تفاصيل وزينة مخصصة لكل مناسبة",
+      name: "كيكة عيد ميلاد مزينة",
+      desc: "كيكة احتفالية بتزيين كريمي ناعم ولمسات ملونة، مع إمكانية إضافة الاسم والعبارة",
       sizes: ["كبير", "وسط", "صغير"],
       notes: ["يُطلب قبل أسبوع", "تصميم حسب الطلب"],
     },
     {
       id: "c13",
       ...img("custom", 13),
-      name: "كعك خاص",
-      desc: "كيك مميز بلمسات أنيقة وألوان مختارة بعناية تناسب احتفالك",
+      name: "كيكة احتفال أنيقة",
+      desc: "كيكة مزينة بتفاصيل مرتبة وألوان متناسقة، لتناسب أعياد الميلاد والمناسبات",
       sizes: ["كبير", "وسط", "صغير"],
       notes: ["يُطلب قبل أسبوع", "تواصل عبر واتساب"],
     },
     {
       id: "c14",
       ...img("custom", 14),
-      name: "كعك خاص",
-      desc: "تفاصيل راقية وتزيين فاخر مع إمكانية تخصيص الشكل والنكهات",
+      name: "كيكة مناسبة بتصميم خاص",
+      desc: "كيكة بطبقات كريمية وتزيين مميز، اختاري شكلها وألوانها بما يناسب مناسبتك",
       sizes: ["كبير", "وسط", "صغير"],
       notes: ["يُطلب قبل أسبوع", "تصميم حسب الطلب"],
     },
     {
       id: "c15",
       ...img("custom", 15),
-      name: "كعك خاص",
-      desc: "كيك مخصص بالكامل ليناسب مناسبتك بلمسة فريدة وأنيقة",
+      name: "كيكة مزينة للمناسبات",
+      desc: "كيكة احتفالية بتفاصيل ناعمة وزينة قابلة للتخصيص حسب المناسبة والذوق",
       sizes: ["كبير", "وسط", "صغير"],
       notes: ["يُطلب قبل أسبوع", "تواصل مباشرة عبر واتساب"],
     },
@@ -1967,7 +1964,8 @@ function ProductPage({ product, catId, setPage }) {
 
   useEffect(() => {
     setActiveImg("main");
-    setThumbExists(true);
+    setThumbExists(product?.id !== "m6");
+    if (product?.id === "m6") return;
     // Pre-check if thumb image exists
     const testImg = new Image();
     testImg.src = `${product.thumb}.jpg`;
